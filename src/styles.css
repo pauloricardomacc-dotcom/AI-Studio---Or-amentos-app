@@ -1,0 +1,236 @@
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap");
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --font-sans: "Inter", system-ui, sans-serif;
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary-glow: var(--primary-glow);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-success: var(--success);
+  --color-success-foreground: var(--success-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-input-bg: var(--input-bg);
+  --color-ring: var(--ring);
+  --color-surface: var(--surface);
+  --color-surface-elevated: var(--surface-elevated);
+}
+
+:root {
+  --radius: 1rem;
+
+  /* ART'S MOTOS — tema da Landing Page (preto profundo + vermelho #E31C1C + amarelo #FFD700) */
+  --background: oklch(0.11 0 0);
+  --foreground: oklch(0.985 0 0);
+
+  --surface: oklch(0.16 0 0);
+  --surface-elevated: oklch(0.205 0 0);
+
+  --card: oklch(0.165 0.003 0);
+  --card-foreground: oklch(0.985 0 0);
+  --popover: oklch(0.185 0.003 0);
+  --popover-foreground: oklch(0.985 0 0);
+
+  /* Vermelho vibrante #E31C1C */
+  --primary: oklch(0.585 0.245 27);
+  --primary-foreground: oklch(1 0 0);
+  --primary-glow: oklch(0.68 0.235 30);
+
+  --secondary: oklch(0.225 0 0);
+  --secondary-foreground: oklch(0.985 0 0);
+  --muted: oklch(0.225 0 0);
+  --muted-foreground: oklch(0.7 0 0);
+
+  /* Amarelo ouro #FFD700 */
+  --accent: oklch(0.89 0.175 95);
+  --accent-foreground: oklch(0.15 0 0);
+
+  --destructive: oklch(0.62 0.245 27);
+  --destructive-foreground: oklch(1 0 0);
+  --success: oklch(0.72 0.17 145);
+  --success-foreground: oklch(1 0 0);
+
+  --border: oklch(0.27 0 0);
+  --input: oklch(0.27 0 0);
+  --input-bg: oklch(0.2 0 0);
+  --ring: oklch(0.585 0.245 27);
+
+  --gradient-primary: linear-gradient(135deg, oklch(0.55 0.245 27), oklch(0.68 0.235 30));
+  --gradient-gold: linear-gradient(135deg, oklch(0.89 0.175 95), oklch(0.78 0.18 80));
+  --gradient-hero: linear-gradient(
+    135deg,
+    oklch(0.585 0.245 27) 0%,
+    oklch(0.68 0.235 30) 50%,
+    oklch(0.89 0.175 95) 100%
+  );
+  --shadow-glow: 0 10px 30px -10px color-mix(in oklab, oklch(0.585 0.245 27) 70%, transparent);
+  --shadow-gold: 0 8px 24px -8px color-mix(in oklab, oklch(0.89 0.175 95) 55%, transparent);
+  --shadow-card: 0 2px 8px 0 oklch(0 0 0 / 0.55);
+  --shadow-elevated: 0 12px 32px -12px oklch(0 0 0 / 0.7);
+  --transition-smooth: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+
+  /* Preferências do usuário (sobrescritas por usePreferencias) */
+  --app-font-scale: 1;
+  --app-density-scale: 1;
+}
+
+/* ====== Tema CLARO (mantém vermelho/ouro da marca) ====== */
+.theme-claro {
+  --background: oklch(0.985 0 0);
+  --foreground: oklch(0.18 0 0);
+
+  --surface: oklch(0.96 0 0);
+  --surface-elevated: oklch(0.99 0 0);
+
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.18 0 0);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.18 0 0);
+
+  --primary: oklch(0.585 0.245 27);
+  --primary-foreground: oklch(1 0 0);
+  --primary-glow: oklch(0.68 0.235 30);
+
+  --secondary: oklch(0.93 0 0);
+  --secondary-foreground: oklch(0.2 0 0);
+  --muted: oklch(0.94 0 0);
+  --muted-foreground: oklch(0.42 0 0);
+
+  --accent: oklch(0.84 0.175 92);
+  --accent-foreground: oklch(0.2 0 0);
+
+  --destructive: oklch(0.6 0.245 27);
+  --destructive-foreground: oklch(1 0 0);
+  --success: oklch(0.62 0.17 145);
+  --success-foreground: oklch(1 0 0);
+
+  --border: oklch(0.88 0 0);
+  --input: oklch(0.88 0 0);
+  --input-bg: oklch(0.97 0 0);
+  --ring: oklch(0.585 0.245 27);
+
+  --shadow-card: 0 1px 4px 0 oklch(0 0 0 / 0.08);
+  --shadow-elevated: 0 8px 24px -8px oklch(0 0 0 / 0.18);
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  html,
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    /* Tamanho de fonte global controlado por usePreferencias */
+    font-size: calc(16px * var(--app-font-scale, 1));
+  }
+
+  body {
+    overscroll-behavior-y: none;
+  }
+
+  input,
+  textarea,
+  select {
+    font-family: inherit;
+  }
+}
+
+@layer utilities {
+  .bg-gradient-primary {
+    background-image: var(--gradient-primary);
+  }
+  .bg-gradient-gold {
+    background-image: var(--gradient-gold);
+  }
+  .bg-gradient-hero {
+    background-image: var(--gradient-hero);
+  }
+  .shadow-glow {
+    box-shadow: var(--shadow-glow);
+  }
+  .shadow-gold {
+    box-shadow: var(--shadow-gold);
+  }
+  .shadow-card {
+    box-shadow: var(--shadow-card);
+  }
+  .shadow-elevated {
+    box-shadow: var(--shadow-elevated);
+  }
+  .transition-smooth {
+    transition: var(--transition-smooth);
+  }
+  .safe-bottom {
+    padding-bottom: calc(env(safe-area-inset-bottom, 0px) + 0.5rem);
+  }
+  .scrollbar-hide::-webkit-scrollbar {
+    display: none;
+  }
+  .scrollbar-hide {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+}
+
+/* ====== Densidade de layout ====== */
+html[data-density="compacto"] section.rounded-2xl {
+  padding: 0.75rem;
+}
+html[data-density="compacto"] input,
+html[data-density="compacto"] textarea,
+html[data-density="compacto"] select {
+  padding-top: 0.4rem;
+  padding-bottom: 0.4rem;
+}
+html[data-density="compacto"] .space-y-3 > * + * {
+  margin-top: 0.5rem;
+}
+html[data-density="compacto"] .space-y-2 > * + * {
+  margin-top: 0.35rem;
+}
+
+/* Print styles for PDF template */
+@media print {
+  body * {
+    visibility: hidden;
+  }
+  #orcamento-template,
+  #orcamento-template * {
+    visibility: visible;
+  }
+  #orcamento-template {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+  }
+}
